@@ -13,14 +13,13 @@ export async function send(f:FormData){
  return data
 }
 export function Form({action,children,label='Simpan',id,confirm,variant,className='stack',disabled=false}:{action:string;children?:ReactNode;label?:ReactNode;id?:string;confirm?:string;variant?:'ghost'|'outline'|'danger';className?:string;disabled?:boolean}){
- const ref=useRef<HTMLFormElement>(null)
  const router=useRouter()
  const {handleSubmit,formState:{isSubmitting}}=useForm()
  const [error,setError]=useState('')
- return <form className={className} ref={ref} onSubmit={handleSubmit(async(_,event)=>{
+ return <form className={className} onSubmit={handleSubmit(async(_,event)=>{
  if(confirm&&!window.confirm(confirm))return
  setError('')
- const f=new FormData(ref.current!, (event?.nativeEvent as SubmitEvent)?.submitter)
+ const f=new FormData(event!.target as HTMLFormElement, (event?.nativeEvent as SubmitEvent)?.submitter)
  f.set('action',action)
  if(id)f.set('id',id)
  try{

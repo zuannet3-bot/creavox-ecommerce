@@ -99,3 +99,12 @@ footer small{grid-column:1/-1;border-top:1px solid #e2e8f0;padding-top:20px}
 .buy{display:flex;gap:8px;position:fixed;bottom:calc(61px + env(safe-area-inset-bottom));background:white;padding:12px 3%;left:0;right:0;z-index:10;border-top:1px solid #e2e8f0}
 .buy button{flex:auto;font-size:12px;padding:6px}
 @media(min-width:768px){.buy{position:static;flex-wrap:wrap;padding:15px 0}.buy button{font-size:14px}}
+.admin{display:grid;grid-template-columns:minmax(0,1fr);background:#f8fafc;min-height:100dvh}
+.admin>aside{display:none}
+.admin h1,.admin h2,.admin h3{font-family:var(--font-sans);font-weight:700}
+.adminnav{display:grid;gap:4px}
+.adminnav a{display:flex;gap:12px;padding:10px;min-height:44px;align-items:center;border-radius:10px;font-weight:550}
+.adminnav .brand{font-weight:850;margin-bottom:20px}
+.adminnav a:hover{background:#eff6ff}
+.adminnav form{margin-top:15px}
+@media(min-width:1024px){.admin{grid-template-columns:240px minmax(0,1fr)}.admin>aside{display:block;padding:20px 15px;background:white;border-right:1px solid #e2e8f0}}
