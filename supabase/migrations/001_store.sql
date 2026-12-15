@@ -94,7 +94,7 @@ create policy dispatch on shipments for update to creavox_web using(is_manager()
 create view catalog with(security_invoker=true) as
 select p.*, c.name category,c.slug category_slug,c.is_active category_active,
  array(select url from product_images where product_id=p.id order by position) images,
- least(p.price,p.discount_price,(select greatest(1,floor(p.price::numeric*(100-max(percent))/100)::int) from promotions m join promotion_products x on x.promotion_id=m.id where x.product_id=p.id and m.is_active and now()>=m.starts_at and now()<m.ends_at)) effective
+ least(p.price,p.discount_price,(select case when max(percent) is not null then greatest(1,floor(p.price::numeric*(100-max(percent))/100)::int) end from promotions m join promotion_products x on x.promotion_id=m.id where x.product_id=p.id and m.is_active and now()>=m.starts_at and now()<m.ends_at)) effective
 from products p join categories c on c.id=p.category_id;
 revoke all on catalog from anon,authenticated,public;
 grant select on catalog to creavox_web;
