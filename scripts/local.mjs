@@ -28,6 +28,8 @@ if (
   url.port !== String(port)
 )
   throw Error("Konfigurasi bukan lokal");
+let startupLog = "";
+let ready = false;
 const pg = new EmbeddedPostgres({
   databaseDir,
   port,
@@ -36,11 +38,31 @@ const pg = new EmbeddedPostgres({
   authMethod: "scram-sha-256",
   persistent: true,
   autoRehydrateSymlinks: true,
-  postgresFlags: ["-h", "127.0.0.1", "-k", process.cwd() + "/.local"],
-  onLog: () => {},
+  initdbFlags: ["--encoding=UTF8"],
+  // Semua klien lokal memakai TCP. Soket Unix tidak diperlukan di Windows.
+  postgresFlags: ["-h", "127.0.0.1", "-c", "unix_socket_directories="],
+  onLog(message) {
+    if (!ready) startupLog = (startupLog + message).slice(-4096);
+  },
 });
-if (!existsSync(databaseDir + "/PG_VERSION")) await pg.initialise();
-await pg.start();
+if (!existsSync(databaseDir + "/PG_VERSION")) {
+  console.log("Menyiapkan database CREAVOX di .local/pg …");
+  await pg.initialise();
+  startupLog = "";
+}
+console.log(`Menjalankan PostgreSQL di 127.0.0.1:${port} …`);
+try {
+  await pg.start();
+  ready = true;
+  startupLog = "";
+} catch (error) {
+  // embedded-postgres bisa memanggil reject() tanpa argumen saat proses mati.
+  const detail = startupLog.trim() || (error instanceof Error && error.message);
+  throw new Error(
+    "PostgreSQL gagal dimulai. " +
+      (detail || `Periksa port ${port} dan izin tulis folder .local.`),
+  );
+}
 const sql = postgres(url.href, { onnotice: () => {} });
 try {
   if (!(await sql`select to_regclass('public.profiles') ready`)[0].ready) {
