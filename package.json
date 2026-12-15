@@ -1,1 +1,51 @@
-{"name":"creavox-ecommerce","version":"1.0.0","private":true,"scripts":{"dev":"next dev","build":"next build --webpack","start":"next start","lint":"eslint .","typecheck":"tsc --noEmit","test":"vitest run tests/unit","e2e":"playwright test","local":"node scripts/local.mjs","admin":"node --env-file=.env.local scripts/admin.mjs"},"dependencies":{"@fontsource-variable/inter":"^5.3.2","@fontsource-variable/plus-jakarta-sans":"^5.3.1","@radix-ui/react-slot":"^1.5.3","@supabase/ssr":"^0.12.7","@supabase/supabase-js":"^2.120.0","class-variance-authority":"^0.7.1","clsx":"^2.1.1","lucide-react":"^1.92.0","next":"^16.5.1","postgres":"^4.3.0","react":"^19.3.1","react-dom":"^19.3.1","react-hook-form":"^7.93.0","recharts":"^3.11.3","sharp":"^0.35.6","sonner":"^2.0.8","tailwind-merge":"^3.7.3","zod":"^4.6.7"},"devDependencies":{"@playwright/test":"^1.66.0","@tailwindcss/postcss":"^4.3.5","@types/node":"^24.19.5","@types/react":"^19.3.4","@types/react-dom":"^19.3.0","embedded-postgres":"^17.12.0-beta.19","eslint":"^9.39.5","eslint-config-next":"^16.5.1","prettier":"^3.10.3","tailwindcss":"^4.3.5","typescript":"^5.9.3","vitest":"^5.1.2"}}
+{
+  "name": "creavox-ecommerce",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run tests/unit",
+    "e2e": "playwright test",
+    "local": "node scripts/local.mjs",
+    "admin": "node --env-file=.env.local scripts/admin.mjs",
+    "integration": "node --env-file=.env.local tests/database.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@radix-ui/react-slot": "^1.5.3",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.92.0",
+    "next": "^16.5.1",
+    "postgres": "^4.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.93.0",
+    "recharts": "^3.11.3",
+    "sharp": "^0.35.6",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "embedded-postgres": "^17.12.0-beta.19",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

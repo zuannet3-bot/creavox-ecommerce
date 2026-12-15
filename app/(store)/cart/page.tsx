@@ -1,1 +1,4 @@
-import {Cart} from '@/components/store/cart';export default function Page(){return <Cart/>}
+import { Cart } from "@/components/store/cart";
+export default function Page() {
+  return <Cart />;
+}

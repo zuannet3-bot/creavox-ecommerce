@@ -11,7 +11,7 @@ begin
  select * into strict m from shipping_methods where id=method and is_active;
  -- Urutan kunci deterministik. Semua baris dan reservasi berada dalam transaksi yang sama.
  for r in select p.id,p.name,p.price,p.effective,p.stock,p.is_active,p.category_active,i.quantity
- from cart_items i join catalog p on p.id=i.product_id where i.cart_id=cart order by p.id for update of p,i loop
+ from cart_items i join catalog p on p.id=i.product_id where i.cart_id=cart and p.is_active and p.category_active order by p.id for update of p,i loop
  if not r.is_active or not r.category_active or r.stock<r.quantity then raise exception 'stock';end if;
  base:=base+r.price::bigint*r.quantity;
  final:=final+r.effective::bigint*r.quantity;
