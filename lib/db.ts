@@ -13,7 +13,7 @@ const scope = globalThis as typeof globalThis & {
 export function internal() {
   if (!process.env.DATABASE_URL) throw Error("DATABASE_URL belum diatur");
   return (scope.storeDb ??= postgres(process.env.DATABASE_URL, {
-    ssl: local ? false : "verify-full",
+    ssl: local ? false : "require",
     prepare: false,
     max: 5,
     idle_timeout: 15,
